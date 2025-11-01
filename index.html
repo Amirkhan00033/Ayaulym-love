@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Для Аяулым — сюрприз 💖</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#ff6b81;
+    --muted:#cbd5e1;
+    --glass: rgba(255,255,255,0.04);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1000px 600px at 10% 10%, rgba(18,24,40,0.6), transparent),
+                radial-gradient(800px 500px at 90% 90%, rgba(255,107,129,0.06), transparent),
+                var(--bg);
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  .stage{
+    width:100%;
+    max-width:920px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:18px;
+    padding:36px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    border:1px solid rgba(255,255,255,0.03);
+    position:relative;
+    overflow:hidden;
+  }
+
+  header{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent), #7c5cff);
+    font-weight:700;color:#fff;font-size:22px;
+    box-shadow: 0 6px 18px rgba(255,107,129,0.16);
+  }
+  h1{font-size:22px;margin:0;color:#fff}
+  p.lead{margin:6px 0 0;color:#b8c3d7;font-size:15px}
+
+  .content{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:22px;
+    align-items:start;
+  }
+
+  .left{
+    padding:18px;
+    background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.01));
+    border-radius:12px;
+    min-height:320px;
+  }
+  .story{
+    font-size:15px;line-height:1.5;color:#cbd9ee;
+  }
+
+  .chain{
+    margin-top:18px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .step{
+    flex:1 1 110px;
+    min-width:100px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    cursor:pointer;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s;
+    color:#e6eefb;
+    user-select:none;
+  }
+  .step:focus{outline:3px solid rgba(255,107,129,0.14)}
+  .step:hover{transform:translateY(-6px);box-shadow:0 8px 24px rgba(2,6,23,0.6);border-color:rgba(255,107,129,0.18)}
+  .step.locked{opacity:.4;cursor:not-allowed;transform:none}
+  .step .num{display:block;font-weight:700;font-size:18px;color:var(--accent);margin-bottom:6px}
+
+  .right{
+    padding:18px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    min-height:320px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .card{
+    width:100%;
+    max-width:320px;
+    padding:18px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    text-align:center;
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  .message{
+    font-size:16px;
+    min-height:96px;
+    display:grid;
+    place-items:center;
+    padding:8px;
+    text-align:center;
+  }
+
+  .reveal{
+    margin-top:12px;
+    background:linear-gradient(90deg,var(--accent), #7c5cff);
+    padding:10px 14px;border-radius:10px;border:none;color:#fff;font-weight:700;cursor:pointer;
+    box-shadow: 0 8px 20px rgba(124,92,255,0.14);
+    transition:transform .12s;
+  }
+  .reveal:active{transform:translateY(2px)}
+
+  .final{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(90deg, rgba(2,6,23,0.85), rgba(3,8,20,0.75));
+    color:#fff;padding:40px;backdrop-filter: blur(6px);
+    opacity:0;pointer-events:none;transform:scale(.98);
+    transition:opacity .6s ease, transform .6s ease;
+    flex-direction:column;text-align:center;
+  }
+  .final.show{opacity:1;pointer-events:auto;transform:scale(1)}
+  .final h2{font-size:26px;margin:0 0 12px;color:var(--accent)}
+  .typewriter{
+    max-width:900px;
+    font-size:20px;
+    line-height:1.35;
+    margin-bottom:18px;
+  }
+
+  .close{
+    margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;color:#fff;cursor:pointer;
+    transition:opacity .3s;
+  }
+
+  .confetti{
+    position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;
+  }
+  .confetti i{
+    position:absolute;width:10px;height:14px;transform-origin:center;opacity:0.9;border-radius:2px;
+  }
+
+  .pulse {
+    display: inline-block;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+  }
+
+  @media (max-width:840px){
+    .content{grid-template-columns:1fr; }
+    .right{order:-1;margin-bottom:12px}
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <header>
+      <div class="logo">❤</div>
+      <div>
+        <h1>Секрет для Аяулым</h1>
+        <p class="lead">Пройди три шага, и я покажу, что чувствую к тебе 💞</p>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="left">
+        <div class="story">
+          <p>Это не просто кнопки — это шаги к сюрпризу. Жми на них по порядку, и ты узнаешь кое-что очень тёплое ❤️</p>
+        </div>
+
+        <div class="chain" id="chain">
+          <button class="step" id="step1"><span class="num">1</span> Нажми меня</button>
+          <button class="step locked" id="step2"><span class="num">2</span> Подожди...</button>
+          <button class="step locked" id="step3"><span class="num">3</span> Подожди...</button>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div class="card" id="card">
+          <div class="message" id="message">Здесь будут появляться мои маленькие подсказки 💌</div>
+          <button class="reveal" id="hint">Подсказка ✨</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="final" id="final">
+      <h2>Для моей Аяулым 💖</h2>
+      <div class="typewriter" id="finalText"></div>
+      <button class="close" id="closeFinal">Закрыть</button>
+      <div style="font-size:40px;margin-top:8px">❤️❤️❤️</div>
+    </div>
+
+    <div class="confetti" id="confetti"></div>
+    <audio id="bgmusic" src="tenderness.mp3"></audio>
+  </div>
+
+<script>
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const step3 = document.getElementById('step3');
+  const message = document.getElementById('message');
+  const hint = document.getElementById('hint');
+  const final = document.getElementById('final');
+  const finalText = document.getElementById('finalText');
+  const closeFinal = document.getElementById('closeFinal');
+  const confettiRoot = document.getElementById('confetti');
+  const music = document.getElementById('bgmusic');
+
+  function flashCard(text){
+    message.innerHTML = text.replace(/❤️|💖|💕|✨/g, '<span class="pulse">$&</span>');
+    message.animate([{opacity:0, transform:'scale(0.9)'},{opacity:1, transform:'scale(1)'}],
+      {duration:700, easing:'ease-out', fill:'forwards'});
+  }
+
+  step1.addEventListener('click', ()=>{
+    if (step1.classList.contains('done')) return;
+    step1.classList.add('done');
+    flashCard('Ты нажала первую кнопку 💕 Я уже улыбаюсь 😌');
+    setTimeout(()=>{
+      flashCard('Теперь попробуй вторую ✨');
+      step2.classList.remove('locked');
+      step2.innerHTML = '<span class="num">2</span> Нажми меня';
+    },2000);
+  });
+
+  step2.addEventListener('click', ()=>{
+    if (step2.classList.contains('locked') || step2.classList.contains('done')) return;
+    step2.classList.add('done');
+    flashCard('Ты такая молодец 💖 Остался последний шаг...');
+    setTimeout(()=>{
+      flashCard('Готова к чуду? ❤️');
+      setTimeout(()=>{
+        step3.classList.remove('locked');
+        step3.innerHTML = '<span class="num">3</span> Последний!';
+        flashCard('Последний шаг открыт 💫 Нажми и увидишь самое главное 💞');
+      },2000);
+    },2000);
+  });
+
+  step3.addEventListener('click', ()=>{
+    if (step3.classList.contains('locked')) return;
+    step3.classList.add('done');
+    flashCard('Подожди пару секунд... я покажу тебе то, что чувствую ❤️');
+    setTimeout(()=>openFinal(),2000);
+  });
+
+  hint.addEventListener('click', ()=>{
+    flashCard('Подсказка: 1 → 2 → 3 💖 Это как шаги к любви — по порядку 😌');
+    hint.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:450});
+  });
+
+  const finalMessage = `Жаным❤️  Я правда сильно люблю тебя🥹💞
+Не сомневайся никогда в моих чувствах — они настоящие💖
+Я просто хочу быть рядом с тобой, видеть твою улыбку😊 и чувствовать, что ты рядом💫
+Что бы ни случилось, я всегда буду с тобой🤍
+Может, ты сейчас проверяешь меня, но даже это делает тебя для меня ещё дороже💘
+Я не хочу тебя терять — хочу, чтобы мы были вместе навсегда❤️‍🔥`;
+
+  function openFinal(){
+    final.classList.add('show');
+    music.volume = 0.5;
+    music.play().catch(()=>{});
+    typeWriter(finalText, finalMessage, 28, ()=>burstConfetti(80));
+  }
+
+  closeFinal.addEventListener('click', ()=>{
+    final.classList.remove('show');
+    music.pause();
+    music.currentTime = 0;
+  });
+
+  function typeWriter(el, text, speed, done){
+    el.textContent = '';
+    let i = 0;
+    const t = () => {
+      if (i <= text.length){
+        el.textContent = text.slice(0,i);
+        i++;
+        setTimeout(t, speed + Math.random()*20);
+      } else if (done) done();
+    };
+    t();
+  }
+
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+  function createPiece(){
+    const el = document.createElement('i');
+    const w = rand(6,14);
+    el.style.width = `${w}px`;
+    el.style.height = `${w*1.2}px`;
+    el.style.left = `${rand(10,90)}%`;
+    el.style.top = `${rand(-10,0)}%`;
+    el.style.background = `hsl(${rand(0,360)},70%,60%)`;
+    el.style.transform = `rotate(${rand(0,360)}deg)`;
+    el.style.opacity = `${rand(0.85,1)}`;
+    confettiRoot.appendChild(el);
+    const fall = el.animate([
+      {transform:`translateY(0) rotate(${rand(0,360)}deg)`},
+      {transform:`translateY(${rand(80,130)}vh) rotate(${rand(360,720)}deg)`}
+    ], {duration:rand(1800,3200),easing:'cubic-bezier(.2,.8,.2,1)'});
+    fall.onfinish = ()=>el.remove();
+  }
+
+  function burstConfetti(count=40){
+    for (let i=0;i<count;i++) setTimeout(()=>createPiece(), i*10 + Math.random()*300);
+  }
+</script>
+</body>
+</html>
