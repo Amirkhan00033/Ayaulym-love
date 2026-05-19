@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="kk">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Для Аяулым — сюрприз 💖</title>
+<title>Для моей Жаным — сюрприз 💖</title>
 <style>
   :root{
     --bg:#0f1724;
@@ -139,28 +139,34 @@
 
   .final{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(90deg, rgba(2,6,23,0.85), rgba(3,8,20,0.75));
-    color:#fff;padding:40px;backdrop-filter: blur(6px);
+    background:linear-gradient(180deg, rgba(11, 18, 32, 0.98), rgba(15, 23, 36, 0.98));
+    color:#fff;padding:40px;backdrop-filter: blur(10px);
     opacity:0;pointer-events:none;transform:scale(.98);
     transition:opacity .6s ease, transform .6s ease;
     flex-direction:column;text-align:center;
+    z-index: 10;
   }
   .final.show{opacity:1;pointer-events:auto;transform:scale(1)}
   .final h2{font-size:26px;margin:0 0 12px;color:var(--accent)}
+  
   .typewriter{
-    max-width:900px;
-    font-size:20px;
-    line-height:1.35;
+    max-width:650px;
+    font-size:16px;
+    line-height:1.6;
     margin-bottom:18px;
+    white-space: pre-line;
+    text-align: center;
   }
 
   .close{
-    margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;color:#fff;cursor:pointer;
-    transition:opacity .3s;
+    margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,0.15);padding:8px 12px;border-radius:8px;color:#fff;cursor:pointer;
+    transition: background 0.3s;
   }
+  .close:hover { background: rgba(255,255,255,0.05); }
 
   .confetti{
     position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;
+    z-index: 11;
   }
   .confetti i{
     position:absolute;width:10px;height:14px;transform-origin:center;opacity:0.9;border-radius:2px;
@@ -187,7 +193,7 @@
     <header>
       <div class="logo">❤</div>
       <div>
-        <h1>Секрет для Аяулым</h1>
+        <h1>Секрет для Жаным</h1>
         <p class="lead">Пройди три шага, и я покажу, что чувствую к тебе 💞</p>
       </div>
     </header>
@@ -195,28 +201,28 @@
     <div class="content">
       <div class="left">
         <div class="story">
-          <p>Это не просто кнопки — это шаги к сюрпризу. Жми на них по порядку, и ты узнаешь кое-что очень тёплое ❤️</p>
+          <p>Бұл жай ғана батырмалар емес — бұл тосынсыйға барар жол. Кезекпен бас, сонда менің жүрекжарды сөздерімді оқисың ❤️</p>
         </div>
 
         <div class="chain" id="chain">
-          <button class="step" id="step1"><span class="num">1</span> Нажми меня</button>
-          <button class="step locked" id="step2"><span class="num">2</span> Подожди...</button>
-          <button class="step locked" id="step3"><span class="num">3</span> Подожди...</button>
+          <button class="step" id="step1"><span class="num">1</span> Бас мені</button>
+          <button class="step locked" id="step2"><span class="num">2</span> Күте тұр...</button>
+          <button class="step locked" id="step3"><span class="num">3</span> Күте тұр...</button>
         </div>
       </div>
 
       <aside class="right">
         <div class="card" id="card">
-          <div class="message" id="message">Здесь будут появляться мои маленькие подсказки 💌</div>
-          <button class="reveal" id="hint">Подсказка ✨</button>
+          <div class="message" id="message">Мұнда менің кішігірім хаттарым пайда болады 💌</div>
+          <button class="reveal" id="hint">Көмек ✨</button>
         </div>
       </aside>
     </div>
 
     <div class="final" id="final">
-      <h2>Для моей Аяулым 💖</h2>
+      <h2>Менің Жаныма 💖</h2>
       <div class="typewriter" id="finalText"></div>
-      <button class="close" id="closeFinal">Закрыть</button>
+      <button class="close" id="closeFinal">Жабу</button>
       <div style="font-size:40px;margin-top:8px">❤️❤️❤️</div>
     </div>
 
@@ -237,7 +243,7 @@
   const music = document.getElementById('bgmusic');
 
   function flashCard(text){
-    message.innerHTML = text.replace(/❤️|💖|💕|✨/g, '<span class="pulse">$&</span>');
+    message.innerHTML = text.replace(/❤️|💖|💕|✨|💫|💞/g, '<span class="pulse">$&</span>');
     message.animate([{opacity:0, transform:'scale(0.9)'},{opacity:1, transform:'scale(1)'}],
       {duration:700, easing:'ease-out', fill:'forwards'});
   }
@@ -245,52 +251,51 @@
   step1.addEventListener('click', ()=>{
     if (step1.classList.contains('done')) return;
     step1.classList.add('done');
-    flashCard('Ты нажала первую кнопку 💕 Я уже улыбаюсь 😌');
+    step1.style.background = "rgba(255, 107, 129, 0.1)";
+    flashCard('Бірінші батырманы бастың 💕 Мен қазірдің өзінде күлімсіреп отырмын 😌');
     setTimeout(()=>{
-      flashCard('Теперь попробуй вторую ✨');
+      flashCard('Енді екіншісін байқап көр ✨');
       step2.classList.remove('locked');
-      step2.innerHTML = '<span class="num">2</span> Нажми меня';
+      step2.innerHTML = '<span class="num">2</span> Бас мені';
     },2000);
   });
 
   step2.addEventListener('click', ()=>{
     if (step2.classList.contains('locked') || step2.classList.contains('done')) return;
     step2.classList.add('done');
-    flashCard('Ты такая молодец 💖 Остался последний шаг...');
+    step2.style.background = "rgba(255, 107, 129, 0.1)";
+    flashCard('Тамаша 💖 Ең соңғы қадам қалды...');
     setTimeout(()=>{
-      flashCard('Готова к чуду? ❤️');
+      flashCard('Тосынсыйға дайынсың ба? ❤️');
       setTimeout(()=>{
         step3.classList.remove('locked');
-        step3.innerHTML = '<span class="num">3</span> Последний!';
-        flashCard('Последний шаг открыт 💫 Нажми и увидишь самое главное 💞');
+        step3.innerHTML = '<span class="num">3</span> Соңғысы!';
+        flashCard('Соңғы қадам ашылды 💫 Бас та, ең маңыздысын көр 💞');
       },2000);
     },2000);
   });
 
   step3.addEventListener('click', ()=>{
-    if (step3.classList.contains('locked')) return;
+    if (step3.classList.contains('locked') || step3.classList.contains('done')) return;
     step3.classList.add('done');
-    flashCard('Подожди пару секунд... я покажу тебе то, что чувствую ❤️');
+    step3.style.background = "rgba(255, 107, 129, 0.1)";
+    flashCard('Бірнеше секунд күте тұр... саған жүрегімді ашайын ❤️');
     setTimeout(()=>openFinal(),2000);
   });
 
   hint.addEventListener('click', ()=>{
-    flashCard('Подсказка: 1 → 2 → 3 💖 Это как шаги к любви — по порядку 😌');
+    flashCard('Көмек: 1 → 2 → 3 💖 Бұл татуласуға жасалған қадамдар сияқты 😌');
     hint.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:450});
   });
 
-  const finalMessage = `Жаным❤️  Я правда сильно люблю тебя🥹💞
-Не сомневайся никогда в моих чувствах — они настоящие💖
-Я просто хочу быть рядом с тобой, видеть твою улыбку😊 и чувствовать, что ты рядом💫
-Что бы ни случилось, я всегда буду с тобой🤍
-Может, ты сейчас проверяешь меня, но даже это делает тебя для меня ещё дороже💘
-Я не хочу тебя терять — хочу, чтобы мы были вместе навсегда❤️‍🔥`;
+  // Твой личный текст на казахском языке
+  const finalMessage = `Жаным, мен сені қатты-қатты жақсы көремін! 💖\n\nБарлық жаман нәрселер үшін мені кешірші өтінемін. Сен сияқты әдемі әрі ақылды қызды ренжітетін мен нағыз ақымақпын... 🤦‍♂️\n\nМен сені шынымен жақсы көремін, ал сені жоғалту — мен үшін орны толмас үлкен қайғы. Маған сенші, жаным, сен ең кереметсің, менің өмірімнің мәнісің.\n\nМаған шынайы күлкі мен қуаныш сыйлаған өзіңсің, тек семен ғана мен өзімді тірі сезінемін. Жанымда болғаның үшін саған мың алғыс, жаным. Сені қатты-қатты жақсы көремін! ❤️`;
 
   function openFinal(){
     final.classList.add('show');
-    music.volume = 0.5;
+    music.volume = 0.4;
     music.play().catch(()=>{});
-    typeWriter(finalText, finalMessage, 28, ()=>burstConfetti(80));
+    typeWriter(finalText, finalMessage, 35, ()=>burstConfetti(100));
   }
 
   closeFinal.addEventListener('click', ()=>{
@@ -303,10 +308,10 @@
     el.textContent = '';
     let i = 0;
     const t = () => {
-      if (i <= text.length){
-        el.textContent = text.slice(0,i);
+      if (i < text.length){
+        el.textContent = text.slice(0, i + 1);
         i++;
-        setTimeout(t, speed + Math.random()*20);
+        setTimeout(t, speed + Math.random()*15);
       } else if (done) done();
     };
     t();
@@ -318,21 +323,21 @@
     const w = rand(6,14);
     el.style.width = `${w}px`;
     el.style.height = `${w*1.2}px`;
-    el.style.left = `${rand(10,90)}%`;
+    el.style.left = `${rand(5,95)}%`;
     el.style.top = `${rand(-10,0)}%`;
-    el.style.background = `hsl(${rand(0,360)},70%,60%)`;
+    el.style.background = `hsl(${rand(330,360)}, 100%, ${rand(60,75)}%)`;
     el.style.transform = `rotate(${rand(0,360)}deg)`;
     el.style.opacity = `${rand(0.85,1)}`;
     confettiRoot.appendChild(el);
     const fall = el.animate([
       {transform:`translateY(0) rotate(${rand(0,360)}deg)`},
-      {transform:`translateY(${rand(80,130)}vh) rotate(${rand(360,720)}deg)`}
-    ], {duration:rand(1800,3200),easing:'cubic-bezier(.2,.8,.2,1)'});
+      {transform:`translateY(${rand(80,120)}vh) rotate(${rand(360,720)}deg)`}
+    ], {duration:rand(2000,3500), easing:'cubic-bezier(.17,.67,.83,.67)'});
     fall.onfinish = ()=>el.remove();
   }
 
   function burstConfetti(count=40){
-    for (let i=0;i<count;i++) setTimeout(()=>createPiece(), i*10 + Math.random()*300);
+    for (let i=0;i<count;i++) setTimeout(()=>createPiece(), i*15);
   }
 </script>
 </body>
